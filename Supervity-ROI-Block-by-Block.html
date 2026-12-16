@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Supervity — ROI built block by block</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Geologica:wght@300;400;500;600&display=swap"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #fff;
+      }
+      .rb {
+        --ink: #141a42;
+        --blue: #4f5fe0;
+        --body: #5e6373;
+        --line: #e2e6ef;
+        --green: #237761;
+        --grow: 3.3;
+        --h: 430px;
+        --pad: 80px;
+        box-sizing: border-box;
+        position: relative;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 30px var(--pad) 16px;
+        font-family: Geologica, system-ui, sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .rb * {
+        box-sizing: border-box;
+      }
+      @media (max-width: 1279px) {
+        .rb {
+          --pad: 40px;
+        }
+      }
+      .rb h1 {
+        margin: 0;
+        font:
+          600 44px/1.05 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.025em;
+      }
+      .rb-sub {
+        margin: 10px 0 0;
+        font:
+          400 16px/1.5 Geologica,
+          sans-serif;
+        color: var(--body);
+      }
+
+      /* four blocks, one height; the block under the pointer widens and shows its detail beside its summary */
+      .rb-row {
+        display: flex;
+        gap: 12px;
+        height: var(--h);
+        margin-top: 20px;
+      }
+      .rb-card {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #f7f9fc;
+        overflow: hidden;
+        transition:
+          flex-grow 0.65s cubic-bezier(0.2, 0.75, 0.25, 1),
+          background 0.4s,
+          border-color 0.4s,
+          box-shadow 0.4s;
+      }
+      .rb-card.on {
+        flex-grow: var(--grow);
+        background: #fff;
+        border-color: #9aa2da;
+        box-shadow: 0 18px 40px -16px rgba(41, 57, 101, 0.24);
+      }
+      .rb-main {
+        position: relative;
+        flex: 0 0 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 16px 16px 18px;
+        transition: flex-basis 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+      }
+      .rb-card.on .rb-main {
+        flex-basis: var(--lc);
+      }
+      .rb-n {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 1;
+        font:
+          600 12px Geologica,
+          sans-serif;
+        letter-spacing: 0.08em;
+        color: #666bb8;
+      }
+      .rb-vis {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 22px;
+      }
+      .rb-vis img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+        transform: scale(0.97);
+        filter: saturate(0.92);
+      }
+      .rb-card.on .rb-vis img {
+        transform: scale(1);
+        filter: none;
+      }
+      .rb-lb {
+        margin-top: 10px;
+        font:
+          400 12.5px/1.3 Geologica,
+          sans-serif;
+        color: #626d84;
+      }
+      .rb-main h2 {
+        margin: 4px 0 0;
+        min-height: 2.44em;
+        font:
+          600 clamp(17px, 1.45vw, 21px)/1.22 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+      .rb-m {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .rb-m strong {
+        display: block;
+        white-space: nowrap;
+        font:
+          600 clamp(19px, 1.9vw, 28px)/1.1 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.02em;
+        color: var(--green);
+      }
+      .rb-m span {
+        display: block;
+        min-height: 4.2em;
+        margin-top: 5px;
+        font:
+          400 12.5px/1.4 Geologica,
+          sans-serif;
+        color: #546278;
+      }
+
+      .rb-det {
+        flex: 1 1 0;
+        min-width: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.2s,
+          visibility 0s 0.65s;
+      }
+      .rb-card.on .rb-det {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 0.4s 0.32s,
+          visibility 0s;
+      }
+      .rb-in {
+        display: flex;
+        flex-direction: column;
+        width: var(--dw);
+        height: 100%;
+        padding: 20px 20px 18px;
+        border-left: 1px solid var(--line);
+      }
+      .rb-in p {
+        margin: 0;
+        font:
+          400 14.5px/1.55 Geologica,
+          sans-serif;
+        color: #425169;
+      }
+      .rb-apps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .rb-apps span {
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: #eef1f8;
+        font:
+          500 11.5px/1.3 Geologica,
+          sans-serif;
+        color: #495a7c;
+      }
+      .rb-pf {
+        margin-top: 16px;
+        padding: 2px 0 2px 12px;
+        border-left: 2px solid #459780;
+      }
+      .rb-pf em {
+        display: block;
+        margin-bottom: 6px;
+        font:
+          600 10.5px Geologica,
+          sans-serif;
+        font-style: normal;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #377861;
+      }
+      .rb-pr {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 5px 0;
+      }
+      .rb-pr strong {
+        flex: none;
+        font:
+          600 25px/1.1 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.02em;
+        color: var(--green);
+        white-space: nowrap;
+      }
+      .rb-pr span {
+        min-width: 0;
+        font:
+          400 12.5px/1.35 Geologica,
+          sans-serif;
+        color: #425b55;
+      }
+      .rb-in a {
+        margin-top: auto;
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, #161b47 0%, #56628f 100%);
+        color: #dce1ff;
+        font:
+          500 14px/1.2 Geologica,
+          sans-serif;
+        text-decoration: none;
+        box-shadow: 0 8px 18px -10px rgba(22, 27, 71, 0.6);
+        transition:
+          filter 0.2s,
+          transform 0.2s;
+      }
+      .rb-in a:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+      .rb-in a svg {
+        flex: none;
+        transition: transform 0.2s;
+      }
+      .rb-in a:hover svg {
+        transform: translate(2px, -2px);
+      }
+      .rb-in a:focus-visible {
+        outline: 2px solid #8a93d2;
+        outline-offset: 2px;
+      }
+      .rb-in > *:nth-last-child(2) {
+        margin-bottom: 16px;
+      }
+      .rb-m2 {
+        margin: 0 0 14px;
+        padding: 0 0 14px;
+        border-top: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .rb-m2 span {
+        min-height: 0;
+      }
+      .rb-card.on .rb-main .rb-m {
+        display: none;
+      }
+      .rb-card:not(.on) .rb-m2 {
+        display: none;
+      }
+      .rb-card:focus-visible {
+        outline: 2px solid #8a93d2;
+        outline-offset: 2px;
+      }
+
+      .rb-cred {
+        display: flex;
+        align-items: center;
+        gap: 8px 26px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #e4e8ef;
+        font:
+          400 12.5px Geologica,
+          sans-serif;
+        color: #56637a;
+      }
+      .rb-cred strong {
+        margin-right: 5px;
+        font:
+          600 20px "Funnel Display",
+          sans-serif;
+        color: var(--ink);
+      }
+      .rb-note {
+        margin: 8px 0 0;
+        font:
+          400 10.5px/1.5 Geologica,
+          sans-serif;
+        color: #69778b;
+      }
+
+      /* narrow screens: every block shows everything, one under another */
+      @media (max-width: 999px) {
+        .rb {
+          padding: 32px 20px 24px;
+        }
+        .rb h1 {
+          font-size: 34px;
+        }
+        .rb-row {
+          flex-direction: column;
+          height: auto;
+          gap: 14px;
+        }
+        .rb-card,
+        .rb-card.on {
+          flex: none;
+          flex-direction: column;
+          background: #fff;
+          border-color: var(--line);
+          box-shadow: none;
+        }
+        .rb-main,
+        .rb-card.on .rb-main {
+          flex-basis: auto;
+        }
+        .rb-vis {
+          flex: none;
+          padding-top: 26px;
+        }
+        .rb-vis img {
+          max-width: 420px;
+          margin: 0 auto;
+          transform: none;
+        }
+        .rb-main h2 {
+          min-height: 0;
+          font-size: 22px;
+        }
+        .rb-m strong {
+          font-size: 28px;
+        }
+        .rb-m span {
+          min-height: 0;
+        }
+        .rb-det,
+        .rb-card.on .rb-det {
+          opacity: 1;
+          visibility: visible;
+          overflow: visible;
+        }
+        .rb-in {
+          width: auto;
+          height: auto;
+          padding: 0 16px 18px;
+          border: 0;
+        }
+        .rb-in a {
+          margin-top: 14px;
+        }
+        .rb-m2 {
+          display: none;
+        }
+        .rb-card.on .rb-main .rb-m {
+          display: block;
+        }
+      }
+      @media (min-width: 640px) and (max-width: 999px) {
+        .rb-card,
+        .rb-card.on {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .rb-in {
+          padding: 18px 18px 18px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rb * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="rb" aria-labelledby="rb-h">
+      <h1 id="rb-h">ROI built block by block</h1>
+      <p class="rb-sub">
+        Start with one Auto App, expand across departments and share one Auto
+        Graph across the enterprise.
+      </p>
+
+      <div class="rb-row">
+        <article class="rb-card" tabindex="0">
+          <div class="rb-main">
+            <span class="rb-n">01</span>
+            <div class="rb-vis">
+              <img
+                src="roi-section-assets/ROI-visual-1-Auto-AP.png"
+                alt="Auto AP: an AI Specialist at an accounts payable desk"
+                draggable="false"
+              />
+            </div>
+            <div class="rb-lb">One Auto App</div>
+            <h2>Start with Auto AP</h2>
+            <div class="rb-m">
+              <strong>~90 days</strong
+              ><span>To take the first process live</span>
+            </div>
+          </div>
+          <div class="rb-det">
+            <div class="rb-in">
+              <div class="rb-m rb-m2" aria-hidden="true">
+                <strong>~90 days</strong
+                ><span>To take the first process live</span>
+              </div>
+              <p>
+                Auto AP reads and matches invoices to purchase orders and goods
+                receipts, prepares them for payment in the ERP and routes
+                exceptions to approvers.
+              </p>
+              <div class="rb-apps"><span>Auto AP</span></div>
+              <div class="rb-pf">
+                <em>Deployment scale</em>
+                <div class="rb-pr">
+                  <strong>500+</strong><span>AI Specialists deployed</span>
+                </div>
+                <div class="rb-pr">
+                  <strong>300+</strong><span>Teams across 40+ enterprises</span>
+                </div>
+              </div>
+              <a
+                href="https://supervity.digitalfueled.in/products/procure-to-pay/"
+                target="_blank"
+                rel="noopener"
+                >Explore Auto AP
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 10L10 4M5 4h5v5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article class="rb-card" tabindex="0">
+          <div class="rb-main">
+            <span class="rb-n">02</span>
+            <div class="rb-vis">
+              <img
+                src="roi-section-assets/ROI-visual-2-Procure-to-Pay.png"
+                alt="Procure-to-Pay: Auto Apps across a department"
+                draggable="false"
+              />
+            </div>
+            <div class="rb-lb">One department</div>
+            <h2>Complete Procure-to-Pay</h2>
+            <div class="rb-m">
+              <strong>60%+</strong
+              ><span>Work AI-first in six months under ROI Assurance</span>
+            </div>
+          </div>
+          <div class="rb-det">
+            <div class="rb-in">
+              <div class="rb-m rb-m2" aria-hidden="true">
+                <strong>60%+</strong
+                ><span>Work AI-first in six months under ROI Assurance</span>
+              </div>
+              <p>
+                Auto Vendor Management and Auto Procurement join Auto AP on one
+                rule set and one audit trail, from vendor onboarding to payment.
+              </p>
+              <div class="rb-apps">
+                <span>Auto AP</span><span>Auto Vendor Management</span
+                ><span>Auto Procurement</span>
+              </div>
+              <div class="rb-pf">
+                <em>Customer proof point</em>
+                <div class="rb-pr">
+                  <strong>82%</strong
+                  ><span>Vendor management work AI-first in 6 months</span>
+                </div>
+                <div class="rb-pr">
+                  <strong>10x</strong><span>ROI, annual run-rate</span>
+                </div>
+              </div>
+              <a
+                href="https://supervity.digitalfueled.in/products/procure-to-pay/"
+                target="_blank"
+                rel="noopener"
+                >Explore Procure-to-Pay
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 10L10 4M5 4h5v5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article class="rb-card" tabindex="0">
+          <div class="rb-main">
+            <span class="rb-n">03</span>
+            <div class="rb-vis">
+              <img
+                src="roi-section-assets/ROI-visual-3-IT-and-Finance.png"
+                alt="Multiple departments connected on the Auto Graph"
+                draggable="false"
+              />
+            </div>
+            <div class="rb-lb">The next department</div>
+            <h2>Extend to IT and Finance</h2>
+            <div class="rb-m">
+              <strong>40–85%</strong
+              ><span
+                >Operational work handled by AI in deployed departments</span
+              >
+            </div>
+          </div>
+          <div class="rb-det">
+            <div class="rb-in">
+              <div class="rb-m rb-m2" aria-hidden="true">
+                <strong>40–85%</strong
+                ><span
+                  >Operational work handled by AI in deployed departments</span
+                >
+              </div>
+              <p>
+                The next department builds on the Auto Graph: suppliers, rules
+                and approved decisions. A supplier flagged by Finance is visible
+                to Procurement.
+              </p>
+              <div class="rb-apps">
+                <span>Procure-to-Pay</span><span>IT</span><span>Finance</span>
+              </div>
+              <a
+                href="https://supervity.digitalfueled.in/ai-dimension/auto-graph/"
+                target="_blank"
+                rel="noopener"
+                >Explore the Auto Graph
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 10L10 4M5 4h5v5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article class="rb-card" tabindex="0">
+          <div class="rb-main">
+            <span class="rb-n">04</span>
+            <div class="rb-vis">
+              <img
+                src="roi-section-assets/ROI-visual-4-AI-Dimension.png"
+                alt="Enterprise-wide AI Dimension"
+                draggable="false"
+              />
+            </div>
+            <div class="rb-lb">The enterprise</div>
+            <h2>Run on one AI Dimension</h2>
+            <div class="rb-m">
+              <strong>6–12 months</strong
+              ><span>Payback from go-live in customer deployments</span>
+            </div>
+          </div>
+          <div class="rb-det">
+            <div class="rb-in">
+              <div class="rb-m rb-m2" aria-hidden="true">
+                <strong>6–12 months</strong
+                ><span>Payback from go-live in customer deployments</span>
+              </div>
+              <p>
+                Departments share one Auto Graph and learn from one another.
+                People approve changes before they go live.
+              </p>
+              <div class="rb-apps">
+                <span>Procure-to-Pay</span><span>IT</span><span>Finance</span
+                ><span>Order-to-Cash</span><span>HR</span
+                ><span>Supply Chain</span>
+              </div>
+              <div class="rb-pf">
+                <em>Production proof</em>
+                <div class="rb-pr">
+                  <strong>$50B+</strong
+                  ><span>in payments processed with zero errors*</span>
+                </div>
+              </div>
+              <a
+                href="https://supervity.digitalfueled.in/ai-dimension/"
+                target="_blank"
+                rel="noopener"
+                >Explore the AI Dimension
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 10L10 4M5 4h5v5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="rb-cred">
+        <span>Across Supervity deployments</span
+        ><span><strong>500+</strong>AI Specialists deployed</span
+        ><span><strong>300+</strong>teams</span
+        ><span><strong>40+</strong>enterprises</span>
+      </div>
+      <p class="rb-note">
+        Company-reported results; ROI is annual run-rate. ROI Assurance is
+        subject to agreed contractual terms. IT and Finance illustrate possible
+        next departments. *Zero errors: no wrong, duplicate, unapproved or
+        misdirected payment, and no payment-file or ERP posting error, across
+        payments processed through Supervity for customers to date.
+      </p>
+    </section>
+    <script>
+      /* hover (or focus, or tap) opens a block; the row is sized so no block's text is ever cut */
+      (() => {
+        const root = document.querySelector(".rb"),
+          row = root.querySelector(".rb-row"),
+          C = [...row.querySelectorAll(".rb-card")];
+        const wide = matchMedia("(min-width: 1000px)");
+        let idx = 0,
+          pend = null;
+        const show = (i) => {
+          idx = i;
+          C.forEach((c, j) => {
+            const on = j === i;
+            c.classList.toggle("on", on);
+            c.setAttribute("aria-expanded", on);
+            c.querySelector(".rb-det").inert = !on && wide.matches;
+          });
+        };
+        /* the widths each block takes when open and closed, from the row width */
+        const fit = () => {
+          if (!wide.matches) {
+            row.style.removeProperty("--h");
+            C.forEach((c) => (c.querySelector(".rb-det").inert = false));
+            return;
+          }
+          const W = row.clientWidth,
+            g = 12,
+            grow = parseFloat(
+              getComputedStyle(root).getPropertyValue("--grow"),
+            ),
+            unit = (W - 3 * g) / (grow + 3);
+          const open = unit * grow,
+            lc = Math.min(330, Math.round(open * 0.47)),
+            dw = Math.floor(open - lc - 2);
+          root.style.setProperty("--lc", lc + "px");
+          root.style.setProperty("--dw", dw + "px");
+          /* measure every block, closed and open, in an off-screen copy, and take the tallest */
+          const probe = document.createElement("div");
+          probe.style.cssText =
+            "position:absolute;left:-9999px;top:0;visibility:hidden";
+          root.appendChild(probe);
+          let need = 0;
+          C.forEach((c) => {
+            const m = c.querySelector(".rb-main").cloneNode(true),
+              d = c.querySelector(".rb-in").cloneNode(true);
+            m.style.cssText = `width:${Math.floor(unit) - 2}px;display:block`;
+            m.querySelector(".rb-vis").style.cssText =
+              "display:block;padding-top:22px";
+            probe.appendChild(m);
+            const visClosed =
+              (Math.floor(unit) - 34) *
+              0.6; /* the picture keeps at least this much room when closed */
+            need = Math.max(
+              need,
+              m.scrollHeight -
+                m.querySelector(".rb-vis").offsetHeight +
+                22 +
+                visClosed,
+            );
+            const m2 = c.querySelector(".rb-main").cloneNode(true);
+            m2.style.cssText = `width:${lc}px;display:block`;
+            m2.querySelector(".rb-vis").style.display = "none";
+            m2.querySelector(".rb-m").style.display = "none";
+            probe.appendChild(m2);
+            need = Math.max(need, m2.scrollHeight + 22 + (lc - 32) * 0.62);
+            d.style.cssText = `width:${dw}px;height:auto;display:block`;
+            [...d.children].forEach(
+              (x) =>
+                (x.style.display = x.tagName === "A" ? "inline-flex" : "block"),
+            );
+            d.querySelectorAll(".rb-apps").forEach(
+              (x) => (x.style.display = "flex"),
+            );
+            probe.appendChild(d);
+            need = Math.max(need, d.scrollHeight + 4);
+          });
+          probe.remove();
+          row.style.setProperty("--h", Math.ceil(Math.max(463, need)) + "px");
+        };
+        C.forEach((c, i) => {
+          c.addEventListener("pointerenter", (e) => {
+            if (e.pointerType !== "mouse" || !wide.matches) return;
+            clearTimeout(pend);
+            pend = setTimeout(() => show(i), 90);
+          });
+          c.addEventListener("pointerleave", () => clearTimeout(pend));
+          c.addEventListener("focusin", () => show(i));
+          c.addEventListener("click", (e) => {
+            if (!e.target.closest("a")) show(i);
+          });
+        });
+        show(0);
+        fit();
+        addEventListener("resize", fit);
+        wide.addEventListener("change", () => {
+          fit();
+          show(idx);
+        });
+        if (document.fonts) document.fonts.ready.then(fit);
+      })();
+    </script>
+  </body>
+</html>
