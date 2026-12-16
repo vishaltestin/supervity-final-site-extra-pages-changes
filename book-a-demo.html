@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book A Demo | Supervity AI</title>
+    <meta
+      name="description"
+      content="Book an ROI workshop with Supervity AI — one working session, three decisions. See how AI Employees run your business operations and explore the technology, ideas and possibilities behind AI-first operations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Geologica:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+         Design tokens
+         ============================================================ */
+      :root {
+        --bg: #ffffff;
+        --navy: #141a42;
+        --black: #04060a;
+        --cta: #4f5fe0;
+        --cta-h: #4352d6;
+        --royal: #2b37b4;
+        --violet: #6450d3;
+        --ice: #f3f6fd;
+        --slate: #848eaa;
+        --mute: #6e7590;
+        --ink2: #4b5163;
+        --line: #e9ecf4;
+        --rule: #d3d6e0;
+        --green: #2eb673;
+        --amber: #fdb13e;
+        --w: min(1180px, calc(100% - 48px));
+        --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        overflow-x: clip;
+        background: var(--bg);
+        color: var(--navy);
+        font-family: "Geologica", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img,
+      svg {
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--cta);
+        outline-offset: 3px;
+      }
+
+      /* reveal on scroll */
+      .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.75s ease,
+          transform 0.9s var(--ease);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ============================================================
+         Hero — "Book an ROI workshop" + demo form
+         ============================================================ */
+      .hero {
+        background:
+          radial-gradient(
+            90% 80% at 86% 0%,
+            #e1e9fe 0%,
+            rgba(225, 233, 254, 0) 60%
+          ),
+          radial-gradient(
+            85% 75% at 8% 0%,
+            #e5ecfe 0%,
+            rgba(229, 236, 254, 0) 58%
+          ),
+          linear-gradient(180deg, #ebf0fe 0%, #f5f7fe 58%, #ffffff 100%);
+        padding: clamp(56px, 6.5vw, 88px) 0 clamp(44px, 5vw, 68px);
+      }
+
+      .hero-grid {
+        width: var(--w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+
+      .hero-copy {
+        padding-top: 8px;
+      }
+
+      .hero h1 {
+        font:
+          600 clamp(34px, 3.6vw, 48px)/1.08 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+
+      .hero h1 .grad {
+        background: linear-gradient(
+          95deg,
+          #3444be 0%,
+          #4f5fe0 55%,
+          #5e59d6 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-lead {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.55;
+        color: #363d5a;
+        font-weight: 400;
+      }
+
+      .hero-list {
+        list-style: none;
+        margin-top: 28px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero-list li {
+        display: grid;
+        grid-template-columns: 23px 1fr;
+        align-items: start;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #3b425e;
+        font-weight: 400;
+      }
+
+      .hero-list li strong {
+        color: var(--navy);
+        font-weight: 600;
+      }
+
+      .hero-list li .tick-icon {
+        width: 23px;
+        height: 23px;
+        margin-top: 1px;
+        flex: none;
+      }
+
+      .desk-wrap {
+        margin-top: clamp(32px, 4vw, 52px);
+        max-width: 474px;
+      }
+
+      .desk-wrap img {
+        width: 100%;
+        height: auto;
+      }
+
+      /* form column */
+      .form-col {
+        position: sticky;
+        top: 32px;
+        width: 100%;
+        max-width: 460px;
+        justify-self: end;
+      }
+
+      .form-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 28px 28px 24px;
+        box-shadow:
+          0 28px 60px -32px rgba(20, 26, 66, 0.22),
+          0 0 0 1px rgba(20, 26, 66, 0.05);
+      }
+
+      .form-card h2 {
+        font:
+          600 clamp(20px, 1.6vw, 23px)/1.2 "Funnel Display",
+          sans-serif;
+        color: var(--navy);
+        margin-bottom: 10px;
+      }
+
+      .form-frame {
+        display: block;
+        width: 100%;
+        height: 620px;
+        border: 0;
+        border-radius: 10px;
+        background: #ffffff;
+      }
+
+      .trust-badges {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(16px, 2.2vw, 28px);
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+
+      .trust-badges img {
+        height: clamp(56px, 4.8vw, 68px);
+        width: auto;
+        filter: drop-shadow(0 8px 18px rgba(20, 26, 66, 0.1));
+        transition: transform 0.25s var(--ease);
+      }
+
+      .trust-badges img:hover {
+        transform: translateY(-3px);
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .form-col {
+          position: static;
+          max-width: 100%;
+          justify-self: stretch;
+        }
+        .desk-wrap {
+          margin-inline: auto;
+        }
+      }
+
+      /* ============================================================
+         Client strip (marquee)
+         ============================================================ */
+      .client-strip {
+        width: var(--w);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        padding: 26px 0 38px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .client-strip > p {
+        flex: 0 0 190px;
+        padding-right: 24px;
+        border-right: 1px solid #d5d9e4;
+        font:
+          400 15px/1.4 "Funnel Display",
+          sans-serif;
+        color: #4b5163;
+      }
+
+      .client-viewport {
+        overflow: hidden;
+        flex: 1;
+        margin-left: clamp(20px, 3vw, 44px);
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 5%,
+          #000 95%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 5%,
+          #000 95%,
+          transparent
+        );
+      }
+
+      .client-track {
+        display: flex;
+        width: max-content;
+        animation: client-scroll 36s linear infinite;
+      }
+
+      .client-group {
+        display: flex;
+        align-items: center;
+        flex: none;
+        gap: clamp(36px, 4.5vw, 64px);
+        padding-right: clamp(36px, 4.5vw, 64px);
+      }
+
+      .client-group img {
+        height: 28px;
+        max-width: 136px;
+        object-fit: contain;
+        filter: grayscale(1);
+        opacity: 0.72;
+      }
+
+      .client-group .nec {
+        height: 22px;
+        width: auto;
+      }
+
+      @keyframes client-scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-width: 650px) {
+        .client-strip {
+          flex-direction: column;
+          gap: 16px;
+          padding: 20px 0 28px;
+        }
+        .client-strip > p {
+          flex: none;
+          border-right: 0;
+          padding-right: 0;
+          text-align: center;
+        }
+        .client-viewport {
+          margin-left: 0;
+          width: 100%;
+        }
+        .client-group img {
+          height: 24px;
+          max-width: 108px;
+        }
+      }
+
+      /* ============================================================
+         Who should attend / Helpful to bring
+         ============================================================ */
+      .why-attend {
+        background: #f5f7fd;
+        padding: clamp(52px, 5.5vw, 76px) 0;
+      }
+
+      .why-grid {
+        width: min(1040px, calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(20px, 2.8vw, 30px);
+      }
+
+      .why-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: clamp(26px, 3vw, 36px) clamp(26px, 3.2vw, 40px);
+        box-shadow:
+          0 24px 54px -36px rgba(20, 26, 66, 0.25),
+          0 0 0 1px rgba(20, 26, 66, 0.035);
+      }
+
+      .why-card h3 {
+        font:
+          600 14.5px/1.3 "Funnel Display",
+          sans-serif;
+        color: var(--cta);
+        margin-bottom: 18px;
+      }
+
+      .why-card ul {
+        list-style: none;
+        display: grid;
+        gap: 13px;
+      }
+
+      .why-card li {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: 11px;
+        align-items: start;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #363c54;
+      }
+
+      .why-card li i {
+        display: inline-flex;
+        margin-top: 3px;
+      }
+
+      .why-card li svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      @media (max-width: 860px) {
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ============================================================
+         Explore while you're still here
+         ============================================================ */
+      .explore {
+        padding: clamp(64px, 6.5vw, 96px) 0 clamp(72px, 7vw, 104px);
+        background: #ffffff;
+      }
+
+      .explore-head {
+        width: var(--w);
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .eyebrow {
+        font:
+          500 11.5px/1 "Geologica",
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--cta);
+        margin-bottom: 14px;
+      }
+
+      .explore h2 {
+        font:
+          600 clamp(28px, 3vw, 40px)/1.14 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+
+      .explore h2 .g {
+        background: linear-gradient(100deg, #4354d6, #5c58d8 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .explore .sub {
+        margin: 12px auto 0;
+        max-width: 46em;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #4b5163;
+      }
+
+      .explore-grid {
+        width: var(--w);
+        margin: clamp(36px, 4vw, 52px) auto 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(16px, 1.8vw, 22px);
+      }
+
+      .x-card {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 10px 10px 22px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 12px 30px -24px rgba(20, 26, 66, 0.25);
+        transition:
+          transform 0.3s var(--ease),
+          box-shadow 0.3s var(--ease);
+      }
+
+      .x-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 26px 46px -28px rgba(20, 26, 66, 0.3);
+      }
+
+      .x-viz {
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 16 / 10.6;
+        background: #f2f5fd;
+      }
+
+      .x-viz img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .x-copy {
+        padding: 18px 12px 0;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .x-kicker {
+        font:
+          500 10px/1 "Geologica",
+          sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--slate);
+        margin-bottom: 9px;
+      }
+
+      .x-copy h3 {
+        font:
+          600 17.5px/1.28 "Funnel Display",
+          sans-serif;
+        color: var(--navy);
+        letter-spacing: -0.01em;
+      }
+
+      .x-copy p {
+        margin-top: 9px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--mute);
+        flex: 1;
+      }
+
+      .x-link {
+        margin-top: 26px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        font:
+          500 12.5px/1 "Funnel Display",
+          sans-serif;
+        color: var(--cta);
+      }
+
+      .x-link svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s ease;
+      }
+
+      .x-link:hover svg {
+        transform: translateX(3px);
+      }
+
+      @media (max-width: 1020px) {
+        .explore-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .explore-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ============================================================
+         ROI assurance / recognition (dark)
+         ============================================================ */
+      .roi-recognition {
+        background: #141a42;
+        color: #ffffff;
+        padding: clamp(64px, 6.5vw, 88px) 24px;
+      }
+
+      .roi-recognition-grid {
+        width: var(--w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.04fr 1fr 1fr;
+        gap: clamp(20px, 2.4vw, 28px);
+        align-items: stretch;
+      }
+
+      .roi-intro {
+        padding: 4px 28px 0 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .roi-eyebrow {
+        font:
+          500 11.5px/1.2 "Geologica",
+          sans-serif;
+        letter-spacing: 0.2em;
+        color: #b9c5ea;
+        margin-bottom: 14px;
+      }
+
+      .roi-intro h2 {
+        font:
+          600 clamp(30px, 2.8vw, 42px)/1.12 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.01em;
+        margin: 0 0 12px;
+        color: #ffffff;
+      }
+
+      .roi-sub {
+        font:
+          400 13.5px/1.5 "Geologica",
+          sans-serif;
+        color: #dde3f6;
+        margin-bottom: 22px;
+      }
+
+      .roi-light-btn {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 6px;
+        text-decoration: none;
+        background: #ffffff;
+        color: #1c295c;
+        border: 1px solid #d6ddfa;
+        border-radius: 7px;
+        padding: 10px 16px;
+        font:
+          600 12px/1.15 "Funnel Display",
+          sans-serif;
+        transition:
+          transform 0.2s var(--ease),
+          background 0.2s ease;
+      }
+
+      .roi-light-btn:hover {
+        transform: translateY(-2px);
+        background: #edf1ff;
+      }
+
+      .roi-milestones {
+        margin-top: 38px;
+        border-top: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      .roi-milestones > div {
+        min-height: 64px;
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: 38% 1fr;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      .roi-milestones strong {
+        font:
+          500 36px/1 "Funnel Display",
+          sans-serif;
+        letter-spacing: 0.01em;
+      }
+
+      .roi-milestones span {
+        font:
+          300 12px/1.4 "Geologica",
+          sans-serif;
+        color: #e4e9fa;
+      }
+
+      .roi-disclaimer {
+        margin-top: 22px;
+        color: #9ba6c9;
+        font:
+          300 11px/1.55 "Geologica",
+          sans-serif;
+      }
+
+      .recognition-card {
+        position: relative;
+        isolation: isolate;
+        border-radius: 14px;
+        overflow: hidden;
+        min-height: 486px;
+        display: flex;
+        flex-direction: column;
+        color: #ffffff;
+      }
+
+      .recognition-gartner {
+        background:
+          url("https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/garnter-emg-bg-ements.png")
+            center / cover no-repeat,
+          #1b3577;
+      }
+
+      .recognition-sson {
+        background: #1b3577;
+      }
+
+      .recognition-visual {
+        height: 44%;
+        min-height: 210px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .gartner-visual {
+        padding: 20px 10%;
+      }
+
+      .gartner-report {
+        width: 66%;
+        height: auto;
+        max-height: 92%;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+      }
+
+      .sson-visual {
+        padding: 0;
+        background: #07060a;
+      }
+
+      .sson-award-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .recognition-body {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 34px 36px;
+        background: #1b3577;
+      }
+
+      .recognition-sson .recognition-body {
+        background:
+          radial-gradient(
+            circle at 12% 100%,
+            rgba(92, 108, 226, 0.55) 0%,
+            transparent 52%
+          ),
+          #1b3577;
+      }
+
+      .recognition-logo {
+        width: auto;
+        object-fit: contain;
+        object-position: left center;
+      }
+
+      .gartner-mark {
+        height: 30px;
+        max-width: 95%;
+        margin-bottom: 22px;
+      }
+
+      .sson-logo {
+        height: 38px;
+        max-width: 95%;
+        margin: 6px 0 18px;
+      }
+
+      .sson-kicker {
+        font:
+          400 11px/1.4 "Geologica",
+          sans-serif;
+        color: #d6ddf4;
+      }
+
+      .recognition-body p {
+        font:
+          500 15.5px/1.4 "Funnel Display",
+          sans-serif;
+        max-width: 26ch;
+        margin: 0 0 28px;
+        color: #f4f6fe;
+      }
+
+      .recognition-body p em {
+        font-style: normal;
+        color: #f1c941;
+      }
+
+      .recognition-body .roi-light-btn {
+        margin-top: auto;
+        font-size: 11.5px;
+        padding: 9px 14px;
+      }
+
+      @media (max-width: 1000px) {
+        .roi-recognition-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .roi-intro {
+          grid-column: 1 / -1;
+          padding-right: 0;
+          max-width: 640px;
+        }
+        .roi-milestones {
+          max-width: 580px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .roi-recognition {
+          padding: 48px 20px;
+        }
+        .roi-recognition-grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .roi-intro {
+          grid-column: auto;
+        }
+        .recognition-card {
+          min-height: 430px;
+        }
+        .recognition-visual {
+          min-height: 190px;
+        }
+        .recognition-body {
+          padding: 24px 26px 30px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .client-track {
+          animation: none;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ================= Hero + demo form ================= -->
+      <section class="hero" aria-label="Book a demo">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="rv">Book an <span class="grad">ROI workshop</span></h1>
+            <p class="hero-lead rv">One working session, three decisions.</p>
+            <ul class="hero-list rv">
+              <li>
+                <svg
+                  class="tick-icon"
+                  width="23"
+                  height="23"
+                  viewBox="0 0 23 23"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <rect
+                    width="23"
+                    height="23"
+                    rx="11.5"
+                    fill="url(#tick_p0_1)"
+                  />
+                  <path
+                    d="M6.38281 12.3377L9.25615 15.211C9.43446 15.3893 9.72356 15.3893 9.90187 15.211L17.1129 8"
+                    stroke-width="2.7396"
+                    stroke-linecap="round"
+                    stroke="white"
+                  />
+                  <g opacity="0.22" style="mix-blend-mode: screen">
+                    <path
+                      d="M5.32227 1.8125C5.96995 2.45272 6.63148 3.07314 7.32617 3.6709C7.89083 4.15406 8.44096 4.64014 8.9707 5.16113C9.63159 5.83367 10.2838 6.50976 10.9941 7.12988C12.1615 8.11971 13.2912 9.15029 14.3945 10.2129C14.5807 10.3932 14.764 10.5706 14.9473 10.748C16.5776 12.2765 17.5857 13.6423 17.8652 15.9043C17.8575 16.1177 17.8496 16.3285 17.8418 16.5361C17.7981 18.609 16.665 20.1379 15.4219 21.7217C14.9685 22.0885 14.514 22.4226 14.0527 22.7217C13.2314 22.9079 12.3777 23.0107 11.5 23.0107C5.14888 23.0107 0.000257764 17.8618 0 11.5107C0 7.4339 2.12311 3.8547 5.32227 1.8125Z"
+                      fill="url(#tick_p1_1)"
+                    />
+                  </g>
+                  <defs>
+                    <linearGradient
+                      id="tick_p0_1"
+                      x1="1.87209"
+                      y1="2.67442"
+                      x2="22.1977"
+                      y2="23"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#8AA2DF" />
+                      <stop offset="1" stop-color="#535EA4" />
+                    </linearGradient>
+                    <linearGradient
+                      id="tick_p1_1"
+                      x1="1.87214"
+                      y1="2.68684"
+                      x2="22.196"
+                      y2="23.0129"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#8AA2DF" />
+                      <stop offset="1" stop-color="#E1E1E1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span>
+                  <strong>Pick the first department</strong> by workload, rules
+                  and value at stake.
+                </span>
+              </li>
+              <li>
+                <svg
+                  class="tick-icon"
+                  width="23"
+                  height="23"
+                  viewBox="0 0 23 23"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <rect
+                    width="23"
+                    height="23"
+                    rx="11.5"
+                    fill="url(#tick_p0_2)"
+                  />
+                  <path
+                    d="M6.38281 12.3377L9.25615 15.211C9.43446 15.3893 9.72356 15.3893 9.90187 15.211L17.1129 8"
+                    stroke-width="2.7396"
+                    stroke-linecap="round"
+                    stroke="white"
+                  />
+                  <g opacity="0.22" style="mix-blend-mode: screen">
+                    <path
+                      d="M5.32227 1.8125C5.96995 2.45272 6.63148 3.07314 7.32617 3.6709C7.89083 4.15406 8.44096 4.64014 8.9707 5.16113C9.63159 5.83367 10.2838 6.50976 10.9941 7.12988C12.1615 8.11971 13.2912 9.15029 14.3945 10.2129C14.5807 10.3932 14.764 10.5706 14.9473 10.748C16.5776 12.2765 17.5857 13.6423 17.8652 15.9043C17.8575 16.1177 17.8496 16.3285 17.8418 16.5361C17.7981 18.609 16.665 20.1379 15.4219 21.7217C14.9685 22.0885 14.514 22.4226 14.0527 22.7217C13.2314 22.9079 12.3777 23.0107 11.5 23.0107C5.14888 23.0107 0.000257764 17.8618 0 11.5107C0 7.4339 2.12311 3.8547 5.32227 1.8125Z"
+                      fill="url(#tick_p1_2)"
+                    />
+                  </g>
+                  <defs>
+                    <linearGradient
+                      id="tick_p0_2"
+                      x1="1.87209"
+                      y1="2.67442"
+                      x2="22.1977"
+                      y2="23"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#8AA2DF" />
+                      <stop offset="1" stop-color="#535EA4" />
+                    </linearGradient>
+                    <linearGradient
+                      id="tick_p1_2"
+                      x1="1.87214"
+                      y1="2.68684"
+                      x2="22.196"
+                      y2="23.0129"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#8AA2DF" />
+                      <stop offset="1" stop-color="#E1E1E1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span>
+                  <strong>Agree the outcome and fee:</strong> baseline, outcome
+                  unit and ROI Assurance milestone.
+                </span>
+              </li>
+              <li>
+                <svg
+                  class="tick-icon"
+                  width="23"
+                  height="23"
+                  viewBox="0 0 23 23"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <rect
+                    width="23"
+                    height="23"
+                    rx="11.5"
+                    fill="url(#tick_p0_3)"
+                  />
+                  <path
+                    d="M6.38281 12.3377L9.25615 15.211C9.43446 15.3893 9.72356 15.3893 9.90187 15.211L17.1129 8"
+                    stroke-width="2.7396"
+                    stroke-linecap="round"
+                    stroke="white"
+                  />
+                  <g opacity="0.22" style="mix-blend-mode: screen">
+                    <path
+                      d="M5.32227 1.8125C5.96995 2.45272 6.63148 3.07314 7.32617 3.6709C7.89083 4.15406 8.44096 4.64014 8.9707 5.16113C9.63159 5.83367 10.2838 6.50976 10.9941 7.12988C12.1615 8.11971 13.2912 9.15029 14.3945 10.2129C14.5807 10.3932 14.764 10.5706 14.9473 10.748C16.5776 12.2765 17.5857 13.6423 17.8652 15.9043C17.8575 16.1177 17.8496 16.3285 17.8418 16.5361C17.7981 18.609 16.665 20.1379 15.4219 21.7217C14.9685 22.0885 14.514 22.4226 14.0527 22.7217C13.2314 22.9079 12.3777 23.0107 11.5 23.0107C5.14888 23.0107 0.000257764 17.8618 0 11.5107C0 7.4339 2.12311 3.8547 5.32227 1.8125Z"
+                      fill="url(#tick_p1_3)"
+                    />
+                  </g>
+                  <defs>
+                    <linearGradient
+                      id="tick_p0_3"
+                      x1="1.87209"
+                      y1="2.67442"
+                      x2="22.1977"
+                      y2="23"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#8AA2DF" />
+                      <stop offset="1" stop-color="#535EA4" />
+                    </linearGradient>
+                    <linearGradient
+                      id="tick_p1_3"
+                      x1="1.87214"
+                      y1="2.68684"
+                      x2="22.196"
+                      y2="23.0129"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#8AA2DF" />
+                      <stop offset="1" stop-color="#E1E1E1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span>
+                  <strong>Map where it runs:</strong> air-gapped, private cloud,
+                  sovereign region or Supervity SaaS, plus the models.
+                </span>
+              </li>
+            </ul>
+
+            <!-- Office desk illustration -->
+            <div class="desk-wrap rv">
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/6b22d1d121cde7d253e9feed_Office-Desk-Master%202.png"
+                alt="Illustration of an office desk with an AI Employee dashboard on the monitor"
+                width="474"
+                height="346"
+              />
+            </div>
+          </div>
+
+          <!-- form column -->
+          <div class="form-col" id="book">
+            <div class="form-card rv">
+              <h2>Tell us about you</h2>
+              <iframe
+                class="form-frame"
+                id="demo-form"
+                title="Supervity AI | Book A Demo"
+                src="https://form.jotform.com/260121214756448"
+                scrolling="yes"
+                frameborder="0"
+              ></iframe>
+            </div>
+
+            <!-- compliance badges -->
+            <div
+              class="trust-badges rv"
+              aria-label="Security and compliance certifications"
+            >
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/683ef5350c2d0c1c1178239b_13.webp"
+                alt="ISO 27001 certified"
+                loading="lazy"
+              />
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/683ef5350c2d0c1c1178239a_11.webp"
+                alt="HIPAA compliant"
+                loading="lazy"
+              />
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/683ef5350c2d0c1c11782399_12.webp"
+                alt="FedRAMP aligned"
+                loading="lazy"
+              />
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/683ef5350c2d0c1c11782398_14.webp"
+                alt="SOC 2 Type II"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Client strip ================= -->
+      <section
+        class="client-strip"
+        aria-label="Companies scaling with Supervity"
+      >
+        <p>Meet the companies<br />scaling with Supervity</p>
+        <div class="client-viewport">
+          <div class="client-track">
+            <div class="client-group">
+              <img
+                class="nec"
+                src="https://upload.wikimedia.org/wikipedia/commons/9/96/NEC_logo.svg"
+                alt="NEC"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-banorte.png"
+                alt="Banorte"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-cocacola.png"
+                alt="Coca-Cola"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-gruve.png"
+                alt="Gruve"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-tmobile.png"
+                alt="T-Mobile"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-oversight.png"
+                alt="Oversight"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-indusind.png"
+                alt="IndusInd Bank"
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-amd.png"
+                alt="AMD"
+              />
+            </div>
+            <div class="client-group" aria-hidden="true">
+              <img
+                class="nec"
+                src="https://upload.wikimedia.org/wikipedia/commons/9/96/NEC_logo.svg"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-banorte.png"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-cocacola.png"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-gruve.png"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-tmobile.png"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-oversight.png"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-indusind.png"
+                alt=""
+              />
+              <img
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/clients-amd.png"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Who should attend / Helpful to bring ================= -->
+      <section class="why-attend" aria-label="Workshop details">
+        <div class="why-grid">
+          <div class="why-card rv">
+            <h3>Who should attend</h3>
+            <ul>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                Your CIO, CTO or CAIO, or their delegate
+              </li>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                A finance leader who can sign off the business case
+              </li>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                The operations owner of the first department
+              </li>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                Someone from security or infrastructure
+              </li>
+            </ul>
+          </div>
+
+          <div class="why-card rv">
+            <h3>Helpful to bring</h3>
+            <ul>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                Monthly volumes for the processes in scope
+              </li>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                The systems those processes run through
+              </li>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                Data residency and security requirements
+              </li>
+              <li>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2 5 8.7 9.5 3.8"
+                      stroke="#2eb673"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </i>
+                The AI pilots already running
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Explore while you're still here ================= -->
+      <section class="explore" aria-labelledby="explore-h">
+        <div class="explore-head">
+          <p class="eyebrow rv">The Supervity Library</p>
+          <h2 id="explore-h" class="rv">
+            Explore while you're <span class="g">still here</span>
+          </h2>
+          <p class="sub rv">
+            Get to know the technology, ideas and possibilities behind AI-first
+            operations.
+          </p>
+        </div>
+
+        <div class="explore-grid">
+          <!-- 1 · Academy -->
+          <article class="x-card rv">
+            <div class="x-viz">
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/6b22d8ac0708829f4910086b_academy.png"
+                alt="Supervity Academy lessons and tutorials preview"
+                loading="lazy"
+              />
+            </div>
+            <div class="x-copy">
+              <p class="x-kicker">Academy</p>
+              <h3>Build your agentic AI expertise.</h3>
+              <p>Learn at your pace with structured lessons and tutorials.</p>
+              <a class="x-link" href="https://www.supervity.ai/ai-bootcamp">
+                Start learning
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 9h11M10 4.5 14.5 9 10 13.5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2 · Case Study -->
+          <article class="x-card rv">
+            <div class="x-viz">
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/6b22d8ad6679ee84d6a41aed_case-study.png"
+                alt="Enterprise AI Employee case study dashboard preview"
+                loading="lazy"
+              />
+            </div>
+            <div class="x-copy">
+              <p class="x-kicker">Case Study</p>
+              <h3>See what AI Employees deliver.</h3>
+              <p>See how enterprises put AI Employees to work.</p>
+              <a class="x-link" href="https://www.supervity.ai/case-study">
+                Read case studies
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 9h11M10 4.5 14.5 9 10 13.5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3 · Blog -->
+          <article class="x-card rv">
+            <div class="x-viz">
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/6b22d8ad50c343eec2718580_blog.png"
+                alt="Supervity Blog articles preview"
+                loading="lazy"
+              />
+            </div>
+            <div class="x-copy">
+              <p class="x-kicker">Blog</p>
+              <h3>Ideas behind AI-first operations.</h3>
+              <p>Perspectives on AI Employees and enterprise operations.</p>
+              <a class="x-link" href="https://www.supervity.ai/blog">
+                Read the blog
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 9h11M10 4.5 14.5 9 10 13.5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4 · Out of Office -->
+          <article class="x-card rv">
+            <div class="x-viz">
+              <img
+                src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a/6b22d8ad089fe53de9494ea9_out-of-office.png"
+                alt="Out of Office newsletter preview"
+                loading="lazy"
+              />
+            </div>
+            <div class="x-copy">
+              <p class="x-kicker">Out of Office</p>
+              <h3>Stay ahead of AI-first operations.</h3>
+              <p>Join 5,000+ leaders putting AI to work.</p>
+              <a
+                class="x-link"
+                href="https://out-of-office-supervity.beehiiv.com/"
+              >
+                Read the newsletter
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 9h11M10 4.5 14.5 9 10 13.5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= ROI assurance / recognition ================= -->
+      <section
+        class="roi-recognition"
+        id="results"
+        aria-labelledby="roi-recognition-heading"
+      >
+        <div class="roi-recognition-grid">
+          <div class="roi-intro">
+            <p class="roi-eyebrow">ROI ASSURANCE</p>
+            <h2 id="roi-recognition-heading">
+              Deployment is not the Finish Line
+            </h2>
+            <p class="roi-sub">
+              We commit to the business outcomes we set together.
+            </p>
+            <a
+              class="roi-light-btn"
+              href="https://www.supervity.ai/roi-assurance"
+            >
+              Explore ROI Assurance <span aria-hidden="true">→</span>
+            </a>
+            <div class="roi-milestones" aria-label="AI-first milestones">
+              <div>
+                <strong>30%</strong>
+                <span>By Month 3 Realize early operational value.</span>
+              </div>
+              <div>
+                <strong>60%</strong>
+                <span>By Month 6 Accelerate business performance.</span>
+              </div>
+              <div>
+                <strong>90%</strong>
+                <span>By Month 12 Achieve sustained AI-first outcomes.</span>
+              </div>
+            </div>
+            <p class="roi-disclaimer">
+              If we miss an agreed milestone, our Forward Deployed AI Engineers
+              keep delivering at no additional engineering cost, subject to
+              agreed terms.
+            </p>
+          </div>
+
+          <article class="recognition-card recognition-gartner">
+            <div class="recognition-visual gartner-visual">
+              <img
+                class="gartner-report"
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/gartner-head-img.png"
+                alt="Gartner Emerging Market Quadrant for No-Code Agent Builders report"
+              />
+            </div>
+            <div class="recognition-body">
+              <img
+                class="recognition-logo gartner-mark"
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/gartner.png"
+                alt="Gartner"
+              />
+              <p>
+                Supervity Mentioned in Gartner® 2026
+                <em>Emerging Market Quadrant</em>
+                No-Code Agent Builders: Startup Vendors
+              </p>
+              <a
+                class="roi-light-btn"
+                href="https://www.supervity.ai/gartner-analyst-report/ai-providers-that-automate-business-decisions-control-the-future-of-work"
+              >
+                Get Complimentary Access
+              </a>
+            </div>
+          </article>
+
+          <article class="recognition-card recognition-sson">
+            <div class="recognition-visual sson-visual">
+              <img
+                class="sson-award-photo"
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/award-image-sson.png"
+                alt="SSON 2025 Technology of the Year award presented to Supervity and Daikin"
+              />
+            </div>
+            <div class="recognition-body">
+              <span class="sson-kicker">500+ AI Employees Deployed</span>
+              <img
+                class="recognition-logo sson-logo"
+                src="https://raw.githubusercontent.com/vishaltestin/home-new/main/assets/sson.png"
+                alt="SSON"
+              />
+              <p>
+                Supervity named Technology of the Year 2025 for Enterprise-Grade
+                AI Employees.
+              </p>
+              <a
+                class="roi-light-btn"
+                href="https://www.supervity.ai/news/supervity-wins-prestigious-technology-of-the-year-at-sson-impact-awards-launches-groundbreaking-bot-to-ai-agent-b2a-initiative"
+              >
+                Read More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        /* ---------- reveal on scroll ---------- */
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        document.querySelectorAll(".rv").forEach(function (el) {
+          io.observe(el);
+        });
+
+        /* ---------- smooth anchor ---------- */
+        document.querySelectorAll('a[href="#book"]').forEach(function (a) {
+          a.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var el = document.getElementById("book");
+            var y = el.getBoundingClientRect().top + window.pageYOffset - 24;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
